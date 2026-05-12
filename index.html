@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO-CAD Verification</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1a1a1a; color: white; padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 400px; background: #262626; padding: 25px; border-radius: 15px; border-top: 6px solid #2fa572; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { color: #2fa572; text-align: center; margin-bottom: 5px; }
+        .sub { text-align: center; color: #888; font-size: 12px; margin-bottom: 20px; }
+        .box { background: #121212; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .label { font-size: 11px; color: #2fa572; font-weight: bold; text-transform: uppercase; }
+        .value { font-size: 16px; margin-top: 5px; color: #eee; }
+        .big-value { font-size: 28px; font-weight: bold; color: #fff; margin-top: 5px; }
+        .tax { font-size: 22px; color: #ff4d4d; font-weight: bold; }
+        .footer { text-align: center; color: #2fa572; font-weight: bold; margin-top: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ECO-CAD</h2>
+        <div class="sub">DIJITAL KARBON PASAPORTU</div>
+        
+        <div class="box">
+            <div class="label">ÜRÜN DETAYI</div>
+            <div class="value" id="urun">Yükleniyor...</div>
+            <div style="margin-top:10px" class="label">TARIH</div>
+            <div class="value" id="tarih">-</div>
+        </div>
+
+        <div class="box" style="background: #1e1e1e; border: 1px solid #333;">
+            <div class="label">NET KARBON AYAK İZİ</div>
+            <div class="big-value" id="co2">0.00 kgCO2e</div>
+        </div>
+
+        <div class="box">
+            <div class="label">TAHMINI SKDM VERGISI</div>
+            <div class="tax" id="vergi">€ 0.00</div>
+        </div>
+
+        <div class="footer">ONAYLANDI (EU 2023/956)</div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        // Türkçe karakterleri düzgün çözmek için decodeURIComponent kullanıyoruz
+        if(params.has('urun')) document.getElementById('urun').innerText = decodeURIComponent(params.get('urun'));
+        if(params.has('co2')) document.getElementById('co2').innerText = params.get('co2') + " kgCO2e";
+        if(params.has('vergi')) document.getElementById('vergi').innerText = "€ " + params.get('vergi');
+        if(params.has('tarih')) document.getElementById('tarih').innerText = decodeURIComponent(params.get('tarih'));
+    </script>
+</body>
+</html>
