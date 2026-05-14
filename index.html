@@ -46,7 +46,7 @@
         const params = new URLSearchParams(window.location.search);
         // Türkçe karakterleri düzgün çözmek için decodeURIComponent kullanıyoruz
         if(params.has('urun')) document.getElementById('urun').innerText = decodeURIComponent(params.get('urun'));
-        if(params.has('co2')) document.getElementById('co2').innerText = params.get('co2') + " kgCO2e";
+        if(params.has('co2')) document.getElementById('co2').innerText = params.get('co2') + " Ton CO2e";
         if(params.has('vergi')) document.getElementById('vergi').innerText = "€ " + params.get('vergi');
         if(params.has('tarih')) document.getElementById('tarih').innerText = decodeURIComponent(params.get('tarih'));
     </script>
